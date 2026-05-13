@@ -1,0 +1,118 @@
+{
+  "categories": [
+    {
+      "id": "ugv",
+      "name": "UGV (Unmanned Ground Vehicle)",
+      "components": [
+        {
+          "id": "motor",
+          "name": "Motor",
+          "standards": [
+            {
+              "code": "IEC 60034-1",
+              "name": "Rotating electrical machines - Part 1: Rating and performance",
+              "summary": "This standard specifies the rating and performance requirements for rotating electrical machines, covering thermal aspects, voltage variations, and cooling.",
+              "details": {
+                "testProcedure": "Efficiency tests are conducted by measuring input power and output power under various load conditions. Temperature rise is measured using resistance methods or thermocouples during continuous operation at rated load.",
+                "environmentalConditions": "Standard ambient temperature range: -15°C to +40°C. Altitude up to 1000m above sea level. Humidity levels should not exceed 80% without additional protection.",
+                "voltageLoadConditions": "Voltage variation: ±5% for continuous operation. Load conditions range from no-load to 125% of rated torque for short durations to test overload capacity.",
+                "acceptanceCriteria": "Temperature rise must stay within the insulation class limits (e.g., Class F: 105K). Efficiency must meet the specified IE class (e.g., IE3 Premium Efficiency). No mechanical failure or excessive vibration during overspeed tests."
+              }
+            },
+            {
+              "code": "IS 12615",
+              "name": "Energy Efficient Induction Motors - Three Phase Squirrel Cage",
+              "summary": "Covers performance requirements and energy efficiency classes for three-phase squirrel cage induction motors used in industrial and mobile applications.",
+              "details": {
+                "testProcedure": "Locked rotor test to determine starting current and torque. No-load test for windage and friction loss. Full load test using dynamometer for efficiency and power factor calculation.",
+                "environmentalConditions": "Standard test environment: 25°C ± 5°C. Clean, well-ventilated area free from corrosive gases or excessive moisture.",
+                "voltageLoadConditions": "Rated voltage ± 10%, Rated frequency ± 5%. Tested at 25%, 50%, 75%, and 100% of rated load.",
+                "acceptanceCriteria": "Minimum efficiency levels as per IE2/IE3/IE4 standards. Starting torque must be at least 150% of full load torque. Insulation resistance > 100 MΩ at 500V DC."
+              }
+            }
+          ]
+        },
+        {
+          "id": "controller",
+          "name": "Controller (ESC/Motor Driver)",
+          "standards": [
+            {
+              "code": "IEC 61800-5-1",
+              "name": "Adjustable speed electrical power drive systems - Safety requirements",
+              "summary": "Specifies requirements for adjustable speed power drive systems regarding electrical, thermal, and energy safety.",
+              "details": {
+                "testProcedure": "Dielectric strength test by applying high voltage between power circuits and chassis. Temperature rise test at maximum continuous output current. Short circuit protection verification.",
+                "environmentalConditions": "Operating temperature: 0°C to 50°C. Vibration resistance tested as per IEC 60068-2-6.",
+                "voltageLoadConditions": "Supply voltage +10% / -15%. Output load simulated using a reactive load or actual motor matching the controller's peak rating.",
+                "acceptanceCriteria": "No insulation breakdown during high voltage tests. Maximum surface temperature of heatsinks must not exceed 90°C. Fault detection (overcurrent, overvoltage) must trigger within 10ms."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uav",
+      "name": "UAV (Unmanned Aerial Vehicle)",
+      "components": [
+        {
+          "id": "motor",
+          "name": "Motor (BLDC/PMSM)",
+          "standards": [
+            {
+              "code": "ASTM F3298",
+              "name": "Standard Specification for Design, Construction, and Verification of Lightweight Unmanned Aircraft Systems",
+              "summary": "Focuses on the propulsion system reliability and performance for small to medium UAVs, emphasizing power-to-weight and endurance.",
+              "details": {
+                "testProcedure": "Propulsion system endurance test: 50 hours of continuous operation with varying throttle cycles. Thrust stand testing for Kv constant and torque constant (Kt) verification.",
+                "environmentalConditions": "Altitude simulation up to 5000m. Operating temperature range -20°C to +50°C. Resistance to salt fog if intended for maritime use.",
+                "voltageLoadConditions": "Voltage ranges corresponding to 4S to 12S LiPo batteries. Peak current test at 100% throttle for 60 seconds.",
+                "acceptanceCriteria": "No more than 5% loss in thrust after endurance test. Bearing noise levels must remain within ±3dB of initial state. No signs of winding discoloration or magnet debonding."
+              }
+            }
+          ]
+        },
+        {
+          "id": "controller",
+          "name": "Electronic Speed Controller (ESC)",
+          "standards": [
+            {
+              "code": "MIL-STD-461G",
+              "name": "Requirements for the Control of Electromagnetic Interference",
+              "summary": "Essential for UAVs to ensure the ESC does not interfere with GPS/GNSS or telemetry signals and is resistant to external EMI.",
+              "details": {
+                "testProcedure": "RE102 (Radiated Emissions) from 2MHz to 18GHz. RS103 (Radiated Susceptibility) up to 200V/m. CS114 (Bulk Cable Injection) for conducted immunity.",
+                "environmentalConditions": "Anechoic chamber testing. Ground plane grounding as per flight configuration.",
+                "voltageLoadConditions": "Nominal flight voltage. Switching frequency set to maximum (e.g., 32kHz or 128kHz PWM).",
+                "acceptanceCriteria": "Emissions must stay below the Curve 1 limit (Air Force/Army). No loss of sync or resets during radiated susceptibility sweeps."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usv",
+      "name": "USV (Unmanned Surface Vehicle)",
+      "components": [
+        {
+          "id": "motor",
+          "name": "Propulsion Motor (Waterproof/Submersible)",
+          "standards": [
+            {
+              "code": "IEC 60529 (IP68)",
+              "name": "Degrees of protection provided by enclosures",
+              "summary": "Critical for USV motors to ensure long-term operation while submerged or exposed to heavy splashing.",
+              "details": {
+                "testProcedure": "Submersion test at 1 meter depth for 2 hours. Pressure testing to simulate deeper operation if required. Thermal cycling while submerged.",
+                "environmentalConditions": "Salt water immersion. Water temperature 5°C to 25°C.",
+                "voltageLoadConditions": "Rated load while submerged to monitor cooling effectiveness and potential seal leakage via current monitoring.",
+                "acceptanceCriteria": "Zero water ingress into the winding chamber. Insulation resistance remains > 10 MΩ after immersion. No corrosion on shaft seals or mounting bolts."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
